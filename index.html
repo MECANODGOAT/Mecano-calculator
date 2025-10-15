@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecano Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .header p {
+            font-size: 18px;
+            font-style: italic;
+            margin-top: 5px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .discord-link {
+            display: inline-block;
+            background: #5865F2;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .telegram-link {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .discord-link:hover {
+            background: #4752C4;
+        }
+        
+        .telegram-link:hover {
+            background: #0077b5;
+        }
+        
+        .content {
+            padding: 20px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        input:focus, select:focus {
+            border-color: #ff6b35;
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+            margin: 5px 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-calculate {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+        
+        .btn-calculate:hover {
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .result-item {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .profit {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .loss {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .capital-display {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 5px;
+            margin: 20px 0 10px 0;
+            color: #2c3e50;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #7f8c8d;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        .footer-links {
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: #5865F2;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .footer-links a.telegram {
+            color: #0088cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mecano Calculator</h1>
+            <p>NO RISK NO FERRARI 🏎️</p>
+            <div class="social-links">
+                <a href="https://discord.gg/wvSa7VZG" target="_blank" class="discord-link">
+                    🎮 Rejoindre notre Discord
+                </a>
+                <a href="https://t.me/+BmZ4zP6sFW1kNTZk" target="_blank" class="telegram-link">
+                    📱 Rejoindre notre Telegram
+                </a>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Section Capital -->
+            <div class="capital-display">
+                <div>Capital Actuel: <span id="currentCapital">5000</span>$</div>
+                <button onclick="updateCapital()" style="margin-top: 5px; padding: 5px 10px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Times New Roman', Times, serif;">Modifier</button>
+            </div>
+            
+            <!-- Section Calcul Position -->
+            <h3 class="section-title">🎯 Calcul de Position</h3>
+            
+            <div class="form-group">
+                <label for="risk">Risque (%)</label>
+                <input type="number" id="risk" step="0.1" value="0.5" min="0.1" max="5">
+            </div>
+            
+            <div class="form-group">
+                <label for="stopLoss">Stop Loss (pips/points)</label>
+                <input type="number" id="stopLoss" value="30" min="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="instrument">Instrument</label>
+                <select id="instrument">
+                    <!-- Forex Majors -->
+                    <option value="EURUSD">EUR/USD - Pip = 10$</option>
+                    <option value="GBPUSD">GBP/USD - Pip = 10$</option>
+                    <option value="USDJPY">USD/JPY - Pip = 9$</option>
+                    <option value="GBPJPY">GBP/JPY - Pip = 9$</option>
+                    
+                    <!-- Métaux -->
+                    <option value="XAUUSD">XAU/USD (Or) - Pip = 10$</option>
+                    
+                    <!-- Cryptos -->
+                    <option value="BTCUSD">BTC/USD - Point = 1$</option>
+                    <option value="ETHUSD">ETH/USD - Point = 1$</option>
+                    
+                    <!-- Indices -->
+                    <option value="US100">US100 (Nasdaq) - Point = 20$</option>
+                    <option value="NAS100">NAS100 - Point = 20$</option>
+                    <option value="SP500">SP500 - Point = 50$</option>
+                    <option value="DAX">DAX - Point = 25€</option>
+                    <option value="CAC40">CAC40 - Point = 10€</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-calculate" onclick="calculatePosition()">📈 Calculer la Position</button>
+            
+            <!-- Section Calcul Gain/Perte -->
+            <h3 class="section-title">💰 Calcul Gain/Perte</h3>
+            
+            <div class="form-group">
+                <label for="entryPrice">Prix d'entrée</label>
+                <input type="number" id="entryPrice" step="0.00001" placeholder="Ex: 1.08500">
+            </div>
+            
+            <div class="form-group">
+                <label for="exitPrice">Prix de sortie</label>
+                <input type="number" id="exitPrice" step="0.00001" placeholder="Ex: 1.08800">
+            </div>
+            
+            <div class="form-group">
+                <label for="positionSize">Taille de position (lots)</label>
+                <input type="number" id="positionSize" step="0.01" value="0.10" placeholder="Ex: 0.10">
+            </div>
+            
+            <button class="btn" onclick="calculateProfit()">💸 Calculer Gain/Perte</button>
+            
+            <!-- Résultats -->
+            <div id="positionResults" class="results" style="display: none;">
+                <h3>📊 Résultats Position</h3>
+                <div class="result-item">
+                    <span>Risque en $:</span>
+                    <span id="riskDollar"></span>
+                </div>
+                <div class="result-item">
+                    <span>Taille de lot:</span>
+                    <span id="lotSize"></span>
+                </div>
+                <div class="result-item">
+                    <span>Lot arrondi:</span>
+                    <span id="roundedLot"></span>
+                </div>
+                <div class="result-item">
+                    <span>Recommandation:</span>
+                    <span id="recommendation"></span>
+                </div>
+            </div>
+            
+            <div id="profitResults" class="results" style="display: none;">
+                <h3>💰 Résultats Gain/Perte</h3>
+                <div class="result-item">
+                    <span>Mouvement (pips):</span>
+                    <span id="movementPips"></span>
+                </div>
+                <div class="result-item">
+                    <span>Gain/Perte:</span>
+                    <span id="profitLoss"></span>
+                </div>
+                <div class="result-item">
+                    <span>Capital final:</span>
+                    <span id="finalCapital"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Mecano Calculator © 2024 - NO RISK NO FERRARI</p>
+            <div class="footer-links">
+                <a href="https://discord.gg/wvSa7VZG" target="_blank">Discord Mecano Trading</a>
+                <a href="https://t.me/+BmZ4zP6sFW1kNTZk" target="_blank" class="telegram">Telegram Mecano Trading</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Capital stocké dans le localStorage
+        let currentCapital = localStorage.getItem('tradingCapital') || 5000;
+        document.getElementById('currentCapital').textContent = formatMoney(currentCapital);
+        
+        // Valeurs des pips par instrument
+        const pipValues = {
+            'EURUSD': 10,    // Forex
+            'GBPUSD': 10,    // Forex
+            'USDJPY': 9,     // Forex
+            'GBPJPY': 9,     // Forex
+            'XAUUSD': 10,    // Or
+            'BTCUSD': 1,     // Crypto (par point)
+            'ETHUSD': 1,     // Crypto (par point)
+            'US100': 20,     // Indice Nasdaq
+            'NAS100': 20,    // Indice Nasdaq
+            'SP500': 50,     // Indice S&P500
+            'DAX': 25,       // Indice DAX
+            'CAC40': 10      // Indice CAC40
+        };
+        
+        function updateCapital() {
+            const newCapital = prompt('Entrez votre nouveau capital ($):', currentCapital);
+            if (newCapital && !isNaN(newCapital) && newCapital > 0) {
+                currentCapital = parseFloat(newCapital);
+                localStorage.setItem('tradingCapital', currentCapital);
+                document.getElementById('currentCapital').textContent = formatMoney(currentCapital);
+                alert('Capital mis à jour: ' + formatMoney(currentCapital));
+            }
+        }
+        
+        function calculatePosition() {
+            const risk = parseFloat(document.getElementById('risk').value);
+            const stopLoss = parseFloat(document.getElementById('stopLoss').value);
+            const instrument = document.getElementById('instrument').value;
+            const pipValue = pipValues[instrument];
+            
+            // Calculs
+            const riskDollar = currentCapital * (risk / 100);
+            const lotSize = riskDollar / (stopLoss * pipValue);
+            const roundedLot = Math.round(lotSize * 100) / 100;
+            
+            // Affichage des résultats
+            document.getElementById('riskDollar').textContent = formatMoney(riskDollar);
+            document.getElementById('lotSize').textContent = lotSize.toFixed(3);
+            document.getElementById('roundedLot').textContent = roundedLot.toFixed(2);
+            
+            // Mettre à jour la taille de position pour le calcul gain/perte
+            document.getElementById('positionSize').value = roundedLot.toFixed(2);
+            
+            // Recommandation
+            const recommendationElement = document.getElementById('recommendation');
+            if (lotSize > 1) {
+                recommendationElement.textContent = '⚠️ LOT TROP GROS! Réduisez le Stop Loss';
+                recommendationElement.className = 'warning';
+            } else if (lotSize < 0.01) {
+                recommendationElement.textContent = 'ℹ️ Lot très petit - Augmentez le risque ou réduisez SL';
+                recommendationElement.className = '';
+            } else {
+                recommendationElement.textContent = '✅ Taille de lot correcte';
+                recommendationElement.className = 'success';
+            }
+            
+            // Afficher les résultats
+            document.getElementById('positionResults').style.display = 'block';
+        }
+        
+        function calculateProfit() {
+            const entryPrice = parseFloat(document.getElementById('entryPrice').value);
+            const exitPrice = parseFloat(document.getElementById('exitPrice').value);
+            const positionSize = parseFloat(document.getElementById('positionSize').value);
+            const instrument = document.getElementById('instrument').value;
+            const pipValue = pipValues[instrument];
+            
+            if (!entryPrice || !exitPrice) {
+                alert('Veuillez entrer les prix d\'entrée et de sortie');
+                return;
+            }
+            
+            // Calcul du mouvement en pips/points
+            let movement = 0;
+            
+            if (instrument.includes('JPY')) {
+                // Pour les paires JPY, 2 décimales
+                movement = Math.abs(exitPrice - entryPrice) * 100;
+            } else if (instrument === 'XAUUSD' || instrument === 'BTCUSD' || instrument === 'ETHUSD') {
+                // Pour l'or et cryptos, mouvement en points
+                movement = Math.abs(exitPrice - entryPrice);
+            } else {
+                // Pour les autres, 4 décimales
+                movement = Math.abs(exitPrice - entryPrice) * 10000;
+            }
+            
+            // Direction du trade
+            const isLong = exitPrice > entryPrice;
+            const profitLoss = movement * pipValue * positionSize * (isLong ? 1 : -1);
+            
+            // Calcul du capital final
+            const finalCapital = currentCapital + profitLoss;
+            
+            // Affichage des résultats
+            document.getElementById('movementPips').textContent = movement.toFixed(2) + ' pips';
+            document.getElementById('profitLoss').textContent = formatMoney(profitLoss);
+            document.getElementById('profitLoss').className = profitLoss >= 0 ? 'profit' : 'loss';
+            document.getElementById('finalCapital').textContent = formatMoney(finalCapital);
+            document.getElementById('finalCapital').className = finalCapital >= currentCapital ? 'profit' : 'loss';
+            
+            // Afficher les résultats
+            document.getElementById('profitResults').style.display = 'block';
+        }
+        
+        function formatMoney(amount) {
+            const sign = amount >= 0 ? '+' : '';
+            return sign + '$' + Math.abs(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Calcul automatique quand on change les valeurs
+        document.getElementById('risk').addEventListener('input', calculatePosition);
+        document.getElementById('stopLoss').addEventListener('input', calculatePosition);
+        document.getElementById('instrument').addEventListener('change', calculatePosition);
+    </script>
+</body>
+</html>
