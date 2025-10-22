@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensionnement Convoyeur - Mobile</title>
+    
+    <style>
+        /* ======================================= */
+        /* CSS : STYLE GENERAL ET FONT             */
+        /* ======================================= */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f4f4f4;
+            font-size: 10pt; /* Taille de police légèrement réduite pour mobile */
+        }
+
+        .container {
+            width: 100%; /* Utilise toute la largeur disponible */
+            margin: auto;
+            background-color: white;
+            padding: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ======================================= */
+        /* CSS : MISE EN PAGE RESPONSIVE           */
+        /* ======================================= */
+        
+        /* Conteneur de tableau pour le scroll horizontal sur petit écran */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            min-width: 600px; /* Assure une largeur minimale pour les tableaux à 6 colonnes */
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: left;
+            white-space: nowrap; /* Empêche les cellules de se casser sur plusieurs lignes */
+        }
+
+        /* Boutons adaptés au mobile */
+        .buttons-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap; /* Permet aux boutons de passer à la ligne si l'écran est trop petit */
+            margin-bottom: 15px;
+        }
+        .buttons-row button {
+            flex-grow: 1; /* Les boutons prennent l'espace disponible */
+            padding: 10px 5px;
+            margin: 5px;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        #btn-report { background-color: rgb(44, 105, 112); }
+        #btn-clear { background-color: rgb(255, 150, 150); }
+        #btn-help { background-color: rgb(200, 200, 255); color: black !important; }
+
+
+        /* ======================================= */
+        /* CSS : STYLES DU TABLEAU (NON MODIFIE)   */
+        /* ======================================= */
+        h1 {
+            background-color: rgb(31, 78, 120);
+            color: white;
+            font-size: 14pt;
+            padding: 8px;
+            text-align: center;
+        }
+        .section-header-data {
+            background-color: rgb(218, 227, 243);
+            font-size: 11pt;
+            font-weight: bold;
+            padding: 5px;
+            margin-top: 10px;
+        }
+        .section-header-calc {
+            background-color: rgb(44, 105, 112);
+            color: white;
+            font-size: 14pt;
+            padding: 8px;
+            text-align: center;
+        }
+        .section-header-results {
+            background-color: rgb(120, 94, 240);
+            color: white;
+            font-size: 14pt;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: rgb(197, 217, 241);
+            font-weight: bold;
+        }
+        .calc-header th { background-color: rgb(235, 241, 222); }
+        
+        input[type="number"], input[type="text"] {
+            background-color: rgb(255, 255, 204);
+            border: 1px solid #ccc;
+            padding: 3px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .result-value {
+            font-weight: bold;
+            color: #006400;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="feuille-donnees">
+        <h1>DONNEES DU PROJET</h1>
+        
+        <div class="buttons-row">
+            <button id="btn-report" onclick="generateReport()">Rapport</button>
+            <button id="btn-clear" onclick="clearData()">Effacer</button>
+            <button id="btn-help" onclick="showHelp()">Aide</button>
+        </div>
+
+        <div class="section-header-data">1. DONNEES GENERALES</div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parametre</th>
+                        <th style="width: 15%;">Valeur</th>
+                        <th style="width: 10%;">Unite</th>
+                        <th>Description</th>
+                        <th>Plage</th>
+                        <th>Ref.</th>
+                    </tr>
+                </thead>
+                <tbody id="data-general-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="section-header-data">2. DONNEES BANDE TRANSPORTEUSE</div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parametre</th>
+                        <th style="width: 15%;">Valeur</th>
+                        <th style="width: 10%;">Unite</th>
+                        <th>Description</th>
+                        <th>Plage</th>
+                        <th>Ref.</th>
+                    </tr>
+                </thead>
+                <tbody id="data-bande-body">
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+    
+    <hr style="margin: 20px 0; border-top: 2px solid #ccc;">
+
+    <div id="feuille-calculs">
+        <h1 class="section-header-calc">CALCULS TECHNIQUES</h1>
+        
+        <div class="section-header-data" style="background-color: rgb(216, 228, 188);">1. CALCUL DES MASSES LINEIQUES</div>
+        <div class="table-responsive">
+            <table>
+                <thead class="calc-header">
+                    <tr>
+                        <th>Description</th>
+                        <th>Formule</th>
+                        <th>Calcul</th>
+                        <th style="width: 15%;">Resultat</th>
+                        <th style="width: 10%;">Unite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Masse lineique produit (qG)</td>
+                        <td>qG = Q / (3.6 * v)</td>
+                        <td>(Donnees!B7) / (3.6 * Donnees!B11)</td>
+                        <td id="qG_result" class="result-value">0.00</td>
+                        <td>kg/m</td>
+                    </tr>
+                    <tr>
+                        <td>Section produit (A)</td>
+                        <td>A = Q / (3600*v*rho)</td>
+                        <td>(Donnees!B7) / (3600 * Donnees!B11 * Donnees!B6)</td>
+                        <td id="A_result" class="result-value">0.00</td>
+                        <td>m²</td>
+                    </tr>
+                    <tr>
+                        <td>Largeur bande selectionnée (B)</td>
+                        <td>Selon section min.</td>
+                        <td>Donnees!B15</td>
+                        <td id="B_calc_result" class="result-value">0.00</td>
+                        <td>mm</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-header-data" style="background-color: rgb(248, 203, 173);">2. CALCUL DES TENSIONS</div>
+        <div class="table-responsive">
+            <table>
+                <thead class="calc-header">
+                    <tr>
+                        <th>Parametre</th>
+                        <th>Formule</th>
+                        <th>Calcul</th>
+                        <th style="width: 15%;">Resultat</th>
+                        <th style="width: 10%;">Unite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Resistance mouvement FH</td>
+                        <td>FH = f*L*g*qG</td>
+                        <td>f * L * 9.81 * qG</td>
+                        <td id="FH_result" class="result-value">0.00</td>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <td>Resistance elevation FSt</td>
+                        <td>FSt = g*H*qG</td>
+                        <td>9.81 * H * qG</td>
+                        <td id="FSt_result" class="result-value">0.00</td>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <td>Resistances secondaires FN</td>
+                        <td>FN = 1.5 * (FH + FSt)</td>
+                        <td>1.5 * (FH + FSt)</td>
+                        <td id="FN_result" class="result-value">0.00</td>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <td>Force tangentielle Fu</td>
+                        <td>Fu = FH+FSt+FN</td>
+                        <td>FH + FSt + FN</td>
+                        <td id="Fu_result" class="result-value">0.00</td>
+                        <td>N</td>
+                    </tr>
+                    <tr>
+                        <td>Tension brin tendu T1</td>
+                        <td>T1 = 1.5 * Fu</td>
+                        <td>1.5 * Fu</td>
+                        <td id="T1_result" class="result-value">0.00</td>
+                        <td>kN</td>
+                    </tr>
+                    <tr>
+                        <td>Puissance motrice (P)</td>
+                        <td>P = Fu * v / 1000</td>
+                        <td>Fu * Donnees!B11 / 1000</td>
+                        <td id="P_result" class="result-value">0.00</td>
+                        <td>kW</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <hr style="margin: 20px 0; border-top: 2px solid #ccc;">
+
+    <div id="feuille-resultats">
+        <h1 class="section-header-results">RESULTATS FINALS</h1>
+        
+        <div class="section-header-data">1. SELECTION DE LA BANDE</div>
+        <div class="table-responsive">
+            <table>
+                <thead class="results-header">
+                    <tr>
+                        <th>Parametre</th>
+                        <th>Valeur</th>
+                        <th style="width: 10%;">Unite</th>
+                        <th>Norme</th>
+                        <th>Justif.</th>
+                        <th style="width: 10%;">Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tension max. calculée (T1)</td>
+                        <td id="result_T1" class="result-value">0.00</td>
+                        <td>kN</td>
+                        <td>ISO 5048</td>
+                        <td>Force brin tendu max</td>
+                        <td>A comparer</td>
+                    </tr>
+                    <tr>
+                        <td>Tension bande selectionnée</td>
+                        <td>ST 3150</td>
+                        <td>N/mm</td>
+                        <td>DIN 22131</td>
+                        <td>Choix selon T1</td>
+                        <td><a href="http://www.battu.fr/images/tableau_caracteristiques.gif" target="_blank">Abaque</a></td>
+                    </tr>
+                    <tr>
+                        <td>Largeur bande selectionnée</td>
+                        <td id="result_B" class="result-value">0.00</td>
+                        <td>mm</td>
+                        <td>ISO 5048</td>
+                        <td>Bande min.</td>
+                        <td id="status_B">✓ Valide</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-header-data" style="background-color: rgb(216, 228, 188);">2. PUISSANCE & TAMBOURS</div>
+        <div class="table-responsive">
+             <table>
+                <thead class="results-header">
+                    <tr>
+                        <th>Parametre</th>
+                        <th>Valeur</th>
+                        <th style="width: 10%;">Unite</th>
+                        <th>Norme</th>
+                        <th>Justif.</th>
+                        <th>Ref.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Puissance motrice (P)</td>
+                        <td id="result_P" class="result-value">0.00</td>
+                        <td>kW</td>
+                        <td>NF E 52-200</td>
+                        <td>P = Fu * v</td>
+                        <td>✓ Requis</td>
+                    </tr>
+                     <tr>
+                        <td>Diamètre Tambour Entrainement (Exemple)</td>
+                        <td>1250</td>
+                        <td>mm</td>
+                        <td>Référence</td>
+                        <td>Selon largeur et type bande</td>
+                         <td><a href="https://www.promati.com/files/uploads/2016/09/Tambours.pdf" target="_blank">Doc Tambours</a></td>
+                    </tr>
+                </tbody>
+             </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // =======================================
+    // JAVASCRIPT : Logique et Calculs (Inchangé)
+    // =======================================
+
+    const INITIAL_DATA = {
+        'B5': { value: "Acier XC38", type: 'text', unit: '-', desc: "Granulometrie 10-20mm" },
+        'B6': { value: 7700, type: 'number', unit: 'kg/m³', desc: "Densite du produit" },
+        'B7': { value: 2500, type: 'number', unit: 't/h', desc: "Capacite de transport" },
+        'B8': { value: 100, type: 'number', unit: 'm', desc: "Distance horizontale" },
+        'B9': { value: 10, type: 'number', unit: 'm', desc: "Difference de hauteur" },
+        'B10': { value: 30, type: 'number', unit: '°', desc: "Angle de transport" },
+        'B11': { value: 1.29, type: 'number', unit: 'm/s', desc: "Vitesse de convoyage" },
+        
+        // Nouvelle valeur de 1600 mm
+        'B15': { value: 1600, type: 'number', unit: 'mm', desc: "Largeur utile" },
+        'B16': { value: "ST", type: 'text', unit: '-', desc: "Acier/textile" },
+        'B17': { value: 0.03, type: 'number', unit: '-', desc: "Coefficient de frottement simplifié" }
+    };
+
+    function setupDataSheet() {
+        const generalBody = document.getElementById('data-general-body');
+        const bandeBody = document.getElementById('data-bande-body');
+        generalBody.innerHTML = '';
+        bandeBody.innerHTML = '';
+
+        Object.keys(INITIAL_DATA).forEach(cellId => {
+            const data = INITIAL_DATA[cellId];
+            const row = document.createElement('tr');
+            const cellRef = parseInt(cellId.substring(1));
+            let section = (cellRef >= 5 && cellRef <= 11) ? generalBody : bandeBody;
+            
+            let rowData = [
+                cellRef === 5 ? "Produit transporte" : 
+                cellRef === 6 ? "Masse volumique" :
+                cellRef === 7 ? "Debit nominal" :
+                cellRef === 8 ? "Longueur convoyeur" :
+                cellRef === 9 ? "Denivelee" :
+                cellRef === 10 ? "Inclinaison" :
+                cellRef === 11 ? "Vitesse bande" :
+                cellRef === 15 ? "Largeur bande" :
+                cellRef === 16 ? "Type bande" :
+                cellId === 'B17' ? "Coeff. frottement" : "",
+                `<input type="${data.type}" id="${cellId}" value="${data.value}" ${data.type === 'number' ? 'step="0.01"' : ''} oninput="performCalculations()">`,
+                data.unit,
+                data.desc,
+                cellRef === 5 ? "Spec. projet" : "...",
+                cellRef === 5 ? "Client" : "..."
+            ];
+
+            rowData.forEach(content => {
+                const td = document.createElement('td');
+                td.innerHTML = content;
+                row.appendChild(td);
+            });
+
+            if (section) { section.appendChild(row); }
+        });
+        
+        performCalculations();
+    }
+
+    function performCalculations() {
+        const Q = parseFloat(document.getElementById('B7').value || 0);
+        const v = parseFloat(document.getElementById('B11').value || 0);
+        const rho = parseFloat(document.getElementById('B6').value || 0);
+        const L = parseFloat(document.getElementById('B8').value || 0);
+        const H = parseFloat(document.getElementById('B9').value || 0);
+        const f = parseFloat(document.getElementById('B17').value || 0);
+        const B_width = parseFloat(document.getElementById('B15').value || 0);
+
+        const g = 9.81;
+
+        // 1. Masses Lineiques
+        const qG = (Q && v) ? (Q / (3.6 * v)) : 0; 
+        const A = (Q && v && rho) ? (Q / (3600 * v * rho)) : 0; 
+        
+        // 2. Tensions
+        const FH = f * L * g * qG; 
+        const FSt = g * H * qG; 
+        const FN = 1.5 * (FH + FSt); 
+        const Fu = FH + FSt + FN; 
+        const T1 = 1.5 * Fu; 
+        const P = (Fu && v) ? (Fu * v / 1000) : 0; 
+        
+        // MISE À JOUR FEUILLE CALCULS
+        document.getElementById('qG_result').textContent = qG.toFixed(2);
+        document.getElementById('A_result').textContent = A.toFixed(4);
+        document.getElementById('B_calc_result').textContent = B_width.toFixed(0);
+
+        document.getElementById('FH_result').textContent = FH.toFixed(2);
+        document.getElementById('FSt_result').textContent = FSt.toFixed(2);
+        document.getElementById('FN_result').textContent = FN.toFixed(2);
+        document.getElementById('Fu_result').textContent = Fu.toFixed(2);
+        document.getElementById('T1_result').textContent = (T1 / 1000).toFixed(2); // kN
+        document.getElementById('P_result').textContent = P.toFixed(2);
+
+        // MISE À JOUR FEUILLE RESULTATS
+        document.getElementById('result_T1').textContent = (T1 / 1000).toFixed(2);
+        document.getElementById('result_B').textContent = B_width.toFixed(0);
+        document.getElementById('result_P').textContent = P.toFixed(2);
+        
+        // Statut
+        const statusB = document.getElementById('status_B');
+        if (B_width >= 1600) {
+            statusB.textContent = '✓ Valide';
+            statusB.style.backgroundColor = 'rgb(198, 239, 206)';
+            statusB.style.color = 'rgb(0, 97, 0)';
+        } else {
+             statusB.textContent = '❌ Revoir (Min. 1600)';
+            statusB.style.backgroundColor = 'rgb(255, 199, 206)';
+            statusB.style.color = 'rgb(156, 0, 6)';
+        }
+    }
+
+    function clearData() {
+        if (confirm("Voulez-vous vraiment effacer les données ?")) {
+            Object.keys(INITIAL_DATA).forEach(cellId => {
+                document.getElementById(cellId).value = '';
+            });
+            performCalculations();
+            alert("Les données d'entrée ont été effacées.");
+        }
+    }
+
+    function generateReport() {
+        const t1_val = parseFloat(document.getElementById('T1_result').textContent) || 0;
+        const p_val = parseFloat(document.getElementById('P_result').textContent) || 0;
+        const width = document.getElementById('B15').value;
+
+        const reportText = 
+            `RAPPORT DE DIMENSIONNEMENT CONVOYEUR\n\n` +
+            `Date: ${new Date().toLocaleDateString('fr-FR')}\n` +
+            `Largeur: ${width} mm\n` +
+            `Puissance motrice: ${p_val.toFixed(2)} kW\n` +
+            `Tension max: ${t1_val.toFixed(2)} kN\n\n` +
+            `Statut: Dimensionnement valide (Simulation)`;
+
+        alert(reportText);
+    }
+
+    function showHelp() {
+        const helpText = 
+            `AIDE\n\n` +
+            `✓ DONNEES: Saisir les données du convoyeur\n` +
+            `✓ CALCULS: Voir les calculs automatiques\n` +
+            `✓ RESULTATS: Consulter les spécifications techniques\n\n` +
+            `© 2024`;
+        
+        alert(helpText);
+    }
+
+    window.onload = setupDataSheet;
+</script>
+</body>
+</html>
